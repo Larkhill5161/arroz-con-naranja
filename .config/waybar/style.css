@@ -1,0 +1,188 @@
+/* ============================================================
+   EMBER — color palette (single source of truth for Waybar)
+   GTK CSS uses @define-color, not web var()/--custom-properties.
+   ============================================================ */
+@define-color base      #0a0e1a;
+@define-color mantle    #1e1e2e;
+@define-color surface0  #192831;
+@define-color surface1  #2a3a4a;
+@define-color text      #cdd6f4;
+@define-color subtext   #8a8fa6;
+@define-color muted     #6c7086;
+@define-color accent    #ff8800;
+@define-color accent2   #e96f5a;
+@define-color gold      #ffaa33;
+@define-color copper    #bb6e59;
+@define-color rose      #9e5f55;
+@define-color red       #c8574b;
+
+@define-color bg-pill      rgba(10, 14, 26, 0.85);
+@define-color accent2-soft rgba(233, 111, 90, 0.3);
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "CodeNewRoman Nerd Font", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* Pill styling for standalone modules and the GROUP CONTAINER */
+#workspaces,
+#clock,
+#bluetooth,
+#network-group,
+#pulseaudio,
+#custom-clipboard,
+#tray,
+#custom-power,
+#custom-monitor-mode {
+    background: @bg-pill;
+    border-radius: 9999px;
+    border: 2px solid @surface1;
+    padding: 0 12px;
+    margin: 1px 1px;
+    transition: all 0.2s ease;
+    color: @text;
+}
+
+#workspaces:hover,
+#clock:hover,
+#bluetooth:hover,
+#network-group:hover,
+#pulseaudio:hover,
+#custom-clipboard:hover,
+#tray:hover,
+#custom-power:hover {
+    background: @accent;
+    border-color: @accent;
+    color: @mantle;
+}
+
+#custom-monitor-mode.dual    { color: @gold; }
+#custom-monitor-mode.single  { color: @rose; }
+#custom-monitor-mode.all     { color: @copper; }
+#custom-monitor-mode.unknown { color: @accent2; }
+
+/* Force children to inherit the pill's foreground color on hover */
+#network-group:hover #network,
+#network-group:hover #custom-tailscale,
+#network-group:hover #custom-syncthing {
+    color: inherit;
+}
+
+/* Items inside the network group pill */
+#network,
+#custom-tailscale,
+#custom-syncthing {
+    background: transparent;
+    border: none;
+    padding: 0 6px;
+    margin: 0;
+    color: inherit;
+}
+
+#network {
+    padding-left: 0;
+}
+
+#custom-syncthing {
+    padding-right: 0;
+}
+
+/* Tailscale states (only visible when NOT hovering the group) */
+#custom-tailscale.connected {
+    color: @gold;
+}
+
+#custom-tailscale.disconnected {
+    color: @muted;
+}
+
+/* Syncthing states (only visible when NOT hovering the group) */
+#custom-syncthing.running {
+    color: @copper;
+}
+
+#custom-syncthing.stopped {
+    color: @muted;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0;
+    margin: 0 4px;
+    background: transparent;
+    color: @text;
+    border-radius: 9999px;
+    font-size: 6px;
+    min-width: 12px;
+    min-height: 12px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    color: @accent;
+    font-size: 12px;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+#workspaces button.urgent {
+    color: @accent2;
+}
+
+/* Bluetooth */
+#bluetooth.connected {
+    color: @accent;
+}
+
+#bluetooth.off {
+    color: @muted;
+}
+
+/* Tray */
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* Pulseaudio */
+#pulseaudio.muted {
+    color: @red;
+}
+
+/* Network */
+#network.disconnected {
+    color: @accent2;
+}
+
+/* Power */
+#custom-power {
+    font-size: 16px;
+    padding: 0 14px;
+}
+
+#custom-power:hover {
+    background: @accent2-soft;
+    border-color: @accent;
+}
+
+/* Tooltip */
+tooltip {
+    background: @base;
+    border: 1px solid @accent;
+    border-radius: 8px;
+}

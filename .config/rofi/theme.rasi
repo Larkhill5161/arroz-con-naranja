@@ -1,0 +1,114 @@
+/* ============================================================
+   EMBER — rofi theme (full replacement theme)
+   ============================================================ */
+
+* {
+    c-base:     #0a0e1a;
+    c-mantle:   #1e1e2e;
+    c-surface0: #192831;
+    c-surface1: #2a3a4a;
+    c-fg:       #cdd6f4;
+    c-subtext:  #8a8fa6;
+    c-muted:    #6c7086;
+    c-accent:   #ff8800;
+    c-accent2:  #e96f5a;
+    c-gold:     #ffaa33;
+    c-copper:   #bb6e59;
+    c-rose:     #9e5f55;
+
+    background-color: transparent;
+    text-color:       @c-fg;
+    border-color:     @c-accent;
+    font:             "CodeNewRoman Nerd Font 12";
+}
+
+#window {
+    background-color: @c-base;
+    border:           1px;
+    border-color:     @c-accent;
+    border-radius:    12px;
+    padding:          10px;
+    width:            560px;
+    location:         center;
+    anchor:           center;
+}
+
+#outer-box {
+    padding: 0;
+    spacing: 5px;
+}
+
+#inputbar {
+    background-color: @c-surface0;
+    border-radius:    8px;
+    padding:          4px 8px;
+}
+
+#prompt {
+    text-color: @c-accent;
+    margin:     0 4px 0 0;
+}
+
+#entry {
+    background-color: transparent;
+    text-color:       @c-fg;
+}
+
+#listbox {
+    background-color: transparent;
+}
+
+#listview {
+    background-color: transparent;
+    padding:          0;
+    lines:            5;
+    columns:          1;
+}
+
+#element {
+    background-color: transparent;
+    text-color:       @c-fg;
+    padding:          6px 10px;
+    border-radius:    8px;
+    spacing:          10px;
+}
+
+#element-icon {
+    size:              40px;
+    horizontal-align:  0.5;
+    vertical-align:    0.5;
+    background-color:  transparent;
+}
+
+#element-text {
+    vertical-align: 0.5;
+    /* text-color is inherited from #element */
+}
+
+#element selected {
+    background-color: @c-accent;
+    text-color:       @c-mantle;
+}
+
+#scrollbar {
+    background-color: transparent;
+    handle-color:     @c-surface1;
+    handle-width:     4px;
+    border-radius:    2px;
+    padding:          0 2px;
+}
+
+#mode-switcher {
+    spacing: 4px;
+    padding: 2px 0 0 0;
+}
+
+#button {
+    padding:       4px 8px;
+    border-radius: 6px;
+}
+
+#button selected {
+    background-color: @c-accent;
+    text-color:       @c-mantle;
+}

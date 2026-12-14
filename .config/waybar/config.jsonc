@@ -1,0 +1,120 @@
+{
+    "layer": "top",
+    "position": "top",
+    "spacing": 2,
+    "margin-top": 0,
+    "margin-bottom": 0,
+    "modules-left": ["custom/power","custom/monitor-mode","clock"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["bluetooth", "group/network-group", "pulseaudio", "custom/clipboard", "tray"],
+
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": false,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "●",
+            "2": "●",
+            "3": "●",
+            "4": "●",
+            "5": "●",
+            "6": "●",
+            "7": "●",
+            "8": "●",
+            "9": "●",
+            "10": "●"
+        },
+        "persistent_workspaces": {
+            "1": [], "2": [], "3": [], "4": [], "5": [],
+            "6": [], "7": [], "8": [], "9": [], "10": []
+        }
+    },
+
+    "clock": {
+        "format": "{:%I:%M %p}",
+        "format-alt": "{:%a %b %d %I:%M %p}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "bluetooth": {
+        "format": " {status}",
+        "format-disabled": " Disabled",
+        "format-connected": "",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} device(s) connected",
+        "on-click": "blueman-manager",
+        "interval": 5
+    },
+
+    "group/network-group": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "custom/tailscale",
+            "custom/syncthing"
+        ]
+    },
+
+    "network": {
+        "format-wifi": " {essid}",
+        "format-ethernet": "󰈀 ",
+        "format-disconnected": "⚠ Disconnected",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "interval": 1
+    },
+
+    "custom/tailscale": {
+        "exec": "~/.config/waybar/scripts/tailscale-status.sh",
+        "interval": 5,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/tailscale-toggle.sh",
+        "tooltip": true
+    },
+
+    "custom/syncthing": {
+        "exec": "~/.config/waybar/scripts/syncthing-status.sh",
+        "interval": 5,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/syncthing-toggle.sh",
+        "tooltip": true
+    },
+
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": " Muted",
+        "format-icons": ["", "", ""],
+        "on-click": "~/.config/waybar/scripts/audio-menu.sh",
+        "on-click-right": "pavucontrol",
+        "tooltip": true,
+        "tooltip-format": "{desc}\nLeft-click: Select output device\nRight-click: Open mixer"
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 8
+    },
+
+    "custom/clipboard": {
+        "format": "󰅌",
+        "on-click": "~/.config/waybar/scripts/clipboard-picker.sh",
+        "tooltip": true,
+        "tooltip-format": "Clipboard history"
+    },
+
+    "custom/monitor-mode": {
+        "exec": "~/.config/waybar/scripts/monitor-mode.sh status",
+        "interval": 3,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/monitor-mode.sh toggle",
+        "on-click-right": "~/.config/waybar/scripts/monitor-mode.sh all",
+        "signal": 8,
+        "tooltip": true
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "~/.config/waybar/scripts/power-menu.sh poweroff",
+        "on-click-right": "~/.config/waybar/scripts/power-menu.sh reboot",
+        "on-click-middle": "~/.config/waybar/scripts/power-menu.sh windows",
+        "tooltip-format": "Click Izquierdo: Apagar\nClick Derecho: Reiniciar\nClick Medio: Windows"
+    }
+}

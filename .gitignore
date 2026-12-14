@@ -1,0 +1,3 @@
+# Runtime/machine-specific state (do not track)
+.config/hypr/.monitor_mode
+*.bak

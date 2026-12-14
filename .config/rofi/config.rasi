@@ -1,0 +1,21 @@
+/* ============================================================
+   EMBER — rofi configuration (options only)
+   Theme lives in theme.rasi (loaded via -theme so it fully
+   replaces rofi's built-in theme instead of merging with it).
+   ============================================================ */
+
+configuration {
+    modes:                "drun";
+    show-icons:           true;
+    icon-theme:           "Adwaita";
+    drun-display-format:  "{name}";
+    display-drun:         "Apps";
+    terminal:             "alacritty";
+    font:                 "CodeNewRoman Nerd Font 12";
+    case-sensitive:       false;
+    cycle:                true;
+    sidebar-mode:         false;
+    scroll-method:        1;  /* 0: page, 1: centered (selection stays in the middle) */
+}
+
+@theme "/usr/share/rofi/themes/DarkBlue.rasi"
