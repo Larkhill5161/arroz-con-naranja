@@ -22,8 +22,10 @@ cd arroz-con-naranja
 
 `install.sh` will:
 1. install required packages via `pacman` (Arch/CachyOS)
-2. symlink the configs into your `$HOME` (existing files are backed up as `*.bak.<timestamp>`)
-3. make Waybar scripts executable
+2. install the bundled `CodeNewRoman Nerd Font`
+3. symlink the configs into your `$HOME` (existing files are backed up as `*.bak.<timestamp>`)
+4. make Waybar scripts executable
+5. ask how you want to configure monitors (single / dual / manual / skip) and write `~/.config/hypr/monitors.lua`
 
 Then log out / back into Hyprland (or reboot).
 
@@ -34,7 +36,7 @@ Then log out / back into Hyprland (or reboot).
   ```bash
   awww img ~/Pictures/wallpapers/sunset.jpg
   ```
-- **Font:** uses `CodeNewRoman Nerd Font`. Install a Nerd Font if icons/glyphs look wrong.
+- **Font:** `CodeNewRoman Nerd Font` is bundled in `fonts/` and installed automatically by `install.sh` to `~/.local/share/fonts/CodeNewRomanNerd/`.
 - **Key apps referenced by binds/autostart:** alacritty, nautilus, rofi, brave, flatpak (Zen Browser), blueman, nm-applet, grim/slurp, playerctl, brightnessctl.
 
 ## Structure
@@ -48,5 +50,6 @@ Then log out / back into Hyprland (or reboot).
   alacritty/   # terminal
 Pictures/
   wallpapers/  # wallpapers
+fonts/         # CodeNewRoman Nerd Font (auto-installed)
 install.sh
 ```
